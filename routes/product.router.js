@@ -4,6 +4,7 @@ import { blockDay, isAdmin, printDate } from "../middlewares/print.middleware.js
 import { joiValidator } from "../middlewares/validator.middleware.js";
 import { productSchema } from "../validations/product.validation.js";
 import { upload } from '../middlewares/upload.middleware.js';
+import { auth, authAdmin } from "../middlewares/auth.middleware.js";
 
 const productRouter = Router();
 
@@ -16,7 +17,7 @@ productRouter.use(printDate);
 // :נוסיף פרמטרים אופציונליים
 // sort - מיון לפי
 // page, limit - עימוד
-productRouter.get('/', isAdmin, getProducts);
+productRouter.get('/', auth, getProducts);
 
 productRouter.get('/:id', getProductById);
 
@@ -26,7 +27,7 @@ productRouter.get('/:id', getProductById);
 const x = blockDay([3, 7]);
 
 // upload.single('image') - image היוזר יכול להעלות תמונה שתיכנס בשם 
-productRouter.post('/', x, joiValidator(productSchema), upload.single('image'), addProduct);
+productRouter.post('/', auth, authAdmin, x, joiValidator(productSchema), upload.single('image'), addProduct);
 
 // עדכון מוצר
 productRouter.put('/:id', blockDay([7]), joiValidator(productSchema), updateProduct);

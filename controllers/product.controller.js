@@ -8,7 +8,7 @@ const productsArr = [
 ];
 
 export const getProducts = async (req, res) => {
-    console.log(req.myUser);
+    console.log('user id from token:', req.user.userId);
 
     const { page = 1, limit = 10, sort } = req.query;
     // זהה לשורה שלעיל
