@@ -17,7 +17,7 @@ productRouter.use(printDate);
 // :נוסיף פרמטרים אופציונליים
 // sort - מיון לפי
 // page, limit - עימוד
-productRouter.get('/', isAdmin, getProducts);
+productRouter.get('/', auth, getProducts);
 
 productRouter.get('/:id', getProductById);
 
