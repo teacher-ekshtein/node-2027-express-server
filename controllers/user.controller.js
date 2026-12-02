@@ -1,12 +1,14 @@
 import { AppError } from "../utils/AppError.js";
 import User from '../models/user.model.js';
+import { createToken } from "../utils/jwt.js";
 
 export const register = async (req, res) => {
     // שמירה של סיסמא מוצפנת בדטהבייס
     const u = new User(req.body);
     await u.save();
 
-    res.json(u);
+    const token = createToken(u);
+    res.json({ username: u.username, token });
 };
 
 export const login = async (req, res) => {
@@ -22,7 +24,8 @@ export const login = async (req, res) => {
 
     // השוואה של הסיסמא שהמשתמש הכניס מול הסיסמא המוצפנת בדטהבייס
     if (await user.checkPasswords(password)) {
-        res.json(user);
+        const token = createToken(user);
+        res.json({ username: u.username, token });
     } else {
         throw new AppError('invalid username or password', 'auth', 401);
     }
